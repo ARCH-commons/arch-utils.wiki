@@ -1,7 +1,7 @@
 # Prerequisites
 ## All sites must do the following
 1. You must have loaded the [totalnum stored procedure](https://github.com/SCILHS/SCILHS-utils/blob/master/totalnum/TOTALNUM_PROC.sql)
-2. You must load the [procedure to execute totalnum counts on all tables](https://github.com/SCILHS/SCILHS-utils/blob/master/totalnum/RunAllTotalNum.sql)
+2. You must load the [procedure to execute totalnum counts on all tables](https://github.com/SCILHS/SCILHS-utils/blob/master/totalnum/RunAllTotalnum.sql)
 3. You must create a view on your database that concatenates all the SCILHS ontologies. If you have not changed the table names, you can just run this script:
 
 		create view pcornet_master_vw as 
