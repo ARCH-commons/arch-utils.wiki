@@ -1,0 +1,51 @@
+# Prerequisites
+## All sites must do the following
+1. You must have loaded the [totalnum stored procedure](/totalnum)
+2. You must load the [procedure to execute totalnum counts on all tables](/totalnum)
+3. You must create a view on your database that concatenates all the SCILHS ontologies. If you have not changed the table names, you can just run this script:
+
+		create view pcornet_master_vw as 
+		select C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
+		from pcornet_demo
+		union all
+		select  C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
+		from pcornet_diag
+		union all 
+		select C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
+		 from pcornet_proc
+		union all 
+		select C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
+		 from pcornet_med
+		union all 
+		select C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
+		 from pcornet_vital
+		union all 
+		select C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
+		 from pcornet_enc
+		union all 
+		select C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
+		 from pcornet_enroll
+		union all 
+		select C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
+		 from pcornet_lab
+
+## Sites using MSSQL that wish to use our csv export tools should also do the following:
+1. Set up an ODBC data source
+  * Run "data sources (odbc)" on the start menu
+  a) On the User DSN tab, click add.
+  b) Choose "SQL Server"
+  c) Name: "scilhs" ; Server: hostname of your server
+  d) Probaby keep NT authentication, depending on your configuration
+  e) Set the default db to be your db with the ontologies and totalnum counts
+2. Set up python
+  a) Install python from python.org. It must include pip (versions >2.7.8 do).
+  b) From the coommand line...
+    pip install csvkit
+    pip install pyodbc
+
+# Then, after each data refresh....
+## A. Rerun the [totalnum script](/). This could take several hours.
+    EXEC dbo.RunTotalNum
+## B. Export the totalnum counts with a filename like totalnums_[sitename].csv, where [sitename] is a site identifier, like PHS. Either:
+    select c_fullname, c_basecode,c_totalnum from pcornet_master_vw where c_synonym_cd!='Y' and c_totalnum is not null and c_totalnum>0
+    sql2csv --db "mssql://scilhs" --query "select c_fullname, c_basecode,c_totalnum from pcornet_master_vw where c_synonym_cd!='Y' and c_totalnum is not null and c_totalnum>0" > totalnums_[sitename].csv
