@@ -32,20 +32,35 @@
 ## Sites using MSSQL that wish to use our csv export tools should also do the following:
 1. Set up an ODBC data source
   * Run "data sources (odbc)" on the start menu
-  a) On the User DSN tab, click add.
-  b) Choose "SQL Server"
-  c) Name: "scilhs" ; Server: hostname of your server
-  d) Probaby keep NT authentication, depending on your configuration
-  e) Set the default db to be your db with the ontologies and totalnum counts
+  * On the User DSN tab, click add.
+  * Choose "SQL Server"
+  * Name: "scilhs" ; Server: hostname of your server
+  * Probaby keep NT authentication, depending on your configuration
+  * Set the default db to be your db with the ontologies and totalnum counts
 2. Set up python
-  a) Install python from python.org. It must include pip (versions >2.7.8 do).
-  b) From the coommand line...
+  * Install python from python.org. It must include pip (versions >=2.7.8 do).
+  * From the command line, install csvkit and pyodbc
+
+.
+
     pip install csvkit
     pip install pyodbc
 
 # Then, after each data refresh....
-## A. Rerun the [totalnum script](/). This could take several hours.
+## Rerun the totalnum script
+This could take several hours.
+
     EXEC dbo.RunTotalNum
-## B. Export the totalnum counts with a filename like totalnums_[sitename].csv, where [sitename] is a site identifier, like PHS. Either:
+
+## Export the totalnum counts.
+Use a filename like totalnums_[sitename].csv, where [sitename] is a site identifier, like PHS. 
+
+You can run this query in your favorite SQL tool and export to a file:
+
     select c_fullname, c_basecode,c_totalnum from pcornet_master_vw where c_synonym_cd!='Y' and c_totalnum is not null and c_totalnum>0
+ 
+OR if you set up python and ODBC, you can just run this from the command line:
+
     sql2csv --db "mssql://scilhs" --query "select c_fullname, c_basecode,c_totalnum from pcornet_master_vw where c_synonym_cd!='Y' and c_totalnum is not null and c_totalnum>0" > totalnums_[sitename].csv
+
+# Send to us!
