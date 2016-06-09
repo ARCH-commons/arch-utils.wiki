@@ -57,10 +57,10 @@ Use a filename like totalnums_[sitename].csv, where [sitename] is a site identif
 
 You can run this query in your favorite SQL tool and export to a file:
 
-    select c_fullname, c_basecode,c_totalnum from pcornet_master_vw where c_synonym_cd!='Y' and c_totalnum is not null and c_totalnum>0
+    select c_fullname, c_basecode,c_totalnum AS totalnum_[sitename] from pcornet_master_vw where c_synonym_cd!='Y' and c_totalnum is not null and c_totalnum>0
  
 OR if you set up python and ODBC, you can just run this from the command line:
 
-    sql2csv --db "mssql://scilhs" --query "select c_fullname, c_basecode,c_totalnum from pcornet_master_vw where c_synonym_cd!='Y' and c_totalnum is not null and c_totalnum>0" > totalnums_[sitename].csv
+    sql2csv --db "mssql://scilhs" --query "select c_fullname, c_basecode,c_totalnum AS totalnum_[sitename] from pcornet_master_vw where c_synonym_cd!='Y' and c_totalnum is not null and c_totalnum>0" > totalnums_[sitename].csv
 
 # Send to us!
