@@ -8,3 +8,7 @@
  
    pip install --user setuptools --upgrade
    pip install --user csvkit --upgrade
+
+# Go!
+
+find nums/*.csv -maxdepth 1 -type f -exec sh -c 'csvcut -C c_basecode {} > "{}.out"' \;
