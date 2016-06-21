@@ -65,6 +65,7 @@ OR if you set up python and ODBC, you can just run this from the command line:
 
 # Your table *must* have exactly like the following format, or we will not be able to process it:
 | c_fullname| c_basecode |totalnum_[sitename] |
+| --- | --- | --- |
 | \PCORI\EXAMPLE\00\ | example:00| 101|
 | \PCORI\EXAMPLE\NA\ | example:na| |
 
