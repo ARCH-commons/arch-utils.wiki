@@ -69,12 +69,11 @@ OR if you set up python and ODBC, you can just run this from the command line:
 | \PCORI\EXAMPLE\00\ | example:00| 101|
 | \PCORI\EXAMPLE\NA\ | example:na| |
 
-In particular:
-* There must be three columns, as above
-* There must be a header row, with the above names, in lower-case
-* All counts must be submitted as a single file
-* File must be comma separate
-* Totalnums that are zero should be empty cells, not "0"
-* Variations in quoting or line delimiters in the CSV *are acceptable*
+* There must be **three columns**, as above
+* There must be a **header row**, with the **above names**, in **lower-case**
+* All counts must be submitted as a **single file**
+* File must be **comma separated**
+* Totalnums that are **zero should be empty cells**, not "0"
+* Variations in quoting or line delimiters in the CSV **are acceptable**
 
 # Send to us!
