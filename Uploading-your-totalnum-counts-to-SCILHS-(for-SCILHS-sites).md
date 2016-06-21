@@ -64,9 +64,9 @@ OR if you set up python and ODBC, you can just run this from the command line:
     sql2csv --db "mssql://scilhs" --query "select c_fullname, c_basecode,c_totalnum AS totalnum_[sitename] from pcornet_master_vw where c_synonym_cd!='Y' and c_totalnum is not null and c_totalnum>0" > totalnums_[sitename].csv
 
 # Your table *must* have exactly like the following format, or we will not be able to process it:
-|c_fullname|c_basecode|totalnum_[sitename]|
-|\PCORI\EXAMPLE\00\|example:00|101|
-|\PCORI\EXAMPLE\NA\|example:na||
+| c_fullname| c_basecode |totalnum_[sitename] |
+| \PCORI\EXAMPLE\00\ | example:00| 101|
+| \PCORI\EXAMPLE\NA\ | example:na| |
 
 In particular:
 * There must be three columns, as above
