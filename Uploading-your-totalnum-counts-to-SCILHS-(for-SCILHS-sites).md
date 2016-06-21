@@ -1,8 +1,11 @@
 # Prerequisites
-## All sites must do the following
-1. You must have loaded the [totalnum stored procedure](https://github.com/SCILHS/SCILHS-utils/tree/master/totalnum)
-2. You must load the [procedure to execute totalnum counts on all tables](https://github.com/SCILHS/SCILHS-utils/blob/master/totalnum/RunAllTotalnum.sql)
-3. You must create a view on your database that concatenates all the SCILHS ontologies. If you have not changed the table names, you can just run this script:
+## All sites must do the following:
+* MSSQL (fully supported):
+   1. You must have loaded the [totalnum stored procedure](https://github.com/SCILHS/SCILHS-utils/blob/master/totalnum/MSSQL/TOTALNUM_PROC.sql)
+   2. You must load the [procedure to execute totalnum counts on all tables](https://github.com/SCILHS/SCILHS-utils/blob/master/totalnum/MSSQL/RunAllTotalnum.sql)
+   3. You must create a view on your database that concatenates all the SCILHS ontologies. If you have not changed the table names, you can just run this script:
+
+.
 
 		create view pcornet_master_vw as 
 		select C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
@@ -29,6 +32,12 @@
 		select C_HLEVEL, C_FULLNAME, C_NAME, C_SYNONYM_CD, C_VISUALATTRIBUTES, C_TOTALNUM, C_BASECODE, C_METADATAXML, C_FACTTABLECOLUMN, C_TABLENAME, C_COLUMNNAME, C_COLUMNDATATYPE, C_OPERATOR, C_DIMCODE, C_COMMENT, C_TOOLTIP, M_APPLIED_PATH, UPDATE_DATE, DOWNLOAD_DATE, IMPORT_DATE, SOURCESYSTEM_CD, VALUETYPE_CD, M_EXCLUSION_CD, C_PATH, C_SYMBOL, PCORI_BASECODE  
 		 from pcornet_lab
 
+* Oracle: Kun Wei has developed an unsupported [Python script](https://github.com/SCILHS/SCILHS-utils/blob/master/totalnum/Oracle/totalnum_ora.py) that outputs files for each CDM ontology tables. **Note:** the output does not match the required format for submission (see below!) One file must be submitted, with corrected header names.
+
+* Postgres: You can run our unsupported [concept counter](https://github.com/SCILHS/SCILHS-utils/blob/master/totalnum/postgres/conceptcounter.sql) to install that stored procedure. Then run step 3 from MSSQL above.
+
+* Future work: The MSSQL script should be ported to Oracle and Postgres. (Feel free to help!)
+
 ## Sites using MSSQL that wish to use our csv export tools should also do the following:
 1. Set up an ODBC data source
   * Run "data sources (odbc)" on the start menu
@@ -50,7 +59,9 @@
 ## Rerun the totalnum script
 This could take several hours.
 
-    EXEC dbo.RunTotalNum
+* MSSQL: `EXEC dbo.RunTotalNum`
+* Postgres: `select conceptct('tablename')` for each metadata table. 
+* Oracle: Set up and run the Python script.
 
 ## Export the totalnum counts.
 Use a filename like totalnums_[sitename].csv, where [sitename] is a site identifier, like PHS. 
