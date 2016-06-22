@@ -11,9 +11,14 @@
 
 # Go!
  
-    # Filter out basecode
-    find nums/*.csv -maxdepth 1 -type f -exec sh -c 'csvcut -C c_basecode {} > "{}.out"' \;
-    # Join - add more included columns after 6 (eg 8,10,12) and after 4 (eg 5,6,7) as we get more files
-    csvjoin --left -c c_fullname totalnums_allpaths.csv nums/*.csv.out|csvcut -c 1,2,4,6 | csvgrep -c 3,4 -r "^$" -i >joined.csv
-    # Generate a report of top-level facts
-    csvgrep -c 1 -r "\\\\PCORI\\\\.*\\\\.*\\\\.*\\\\.*\\\\$" -i joined.csv > report1.csv
+	# Totalnum joiner by Jeff Klann, PhD
+	# See documentation at https://github.com/SCILHS/SCILHS-utils/wiki/Totalnum-processing-(SCILHS-Central)
+	#
+	# Filter out basecode - FIX for blank columns but now requires column order :( because I am calling totalnum something different in each file
+	find nums/*.csv -maxdepth 1 -type f -exec sh -c 'csvcut -S -c c_fullname,3 {} > "{}.out"' \;
+	# Join - add more included columns after 6 (eg 8,10,12) and after 4 (eg 5,6,7) as we get more files
+	csvjoin --left -c c_fullname totalnums_allpaths.csv nums/*.csv.out|csvcut -c 1,2,4,6,8,10,12,14,16,18,20 | csvgrep -c 3,4,5,6,7,8,9,10,11 -r "^$|^0$" -i | csvsort -c 1 >joined.csv
+	# Generate a report of top-level facts
+	# Buggy - csvgrep -c 1 -r "\\\\PCORI\\\\.*\\\\.*\\\\.*\\\\.*\\\\$" -i joined.csv > report1.csv
+	{ csvgrep -c 1 -r '\\PCORI\\[\w~]*\\[\w~]*\\$' joined.csv; csvgrep -c 1 -r '\\PCORI_MOD\\[\w~]*\\$' joined.csv; }  > report2.csv
+	rm nums/*.out
