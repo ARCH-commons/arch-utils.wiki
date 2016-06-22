@@ -84,7 +84,7 @@ OR if you set up python and ODBC, you can just run this from the command line:
 * There must be a **header row**, with the **above names**, in **lower-case**
 * All counts must be submitted as a **single file**
 * File must be **comma separated**
-* Totalnums that are **zero should be empty cells**, not "0"
+* ~~Totalnums that are **zero should be empty cells**, not "0"~~
 * Variations in quoting or line delimiters in the CSV **are acceptable**
 
 # Send to us!
