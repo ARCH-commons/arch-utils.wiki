@@ -48,12 +48,9 @@
   * Set the default db to be your db with the ontologies and totalnum counts
 2. Set up python
   * Install python from [python.org](http://www.python.org). It must include pip (versions >=2.7.8 do).
-  * From the command line, install csvkit and pyodbc
+  * Install pyodbc. On Windows, it is easiest to download the [precompiled version](http://www.lfd.uci.edu/~gohlke/pythonlibs/#pyodbc) and then run `pip install pyodbc‑3.1.1‑cp27‑cp27m‑win32.whl` or whatever filename you downloaded. On Mac, just run `pip install pyodbc`
 
-.
-
-    pip install csvkit
-    pip install pyodbc
+  * From the command line, install csvkit: `pip install csvkit`
 
 # Then, after each data refresh....
 ## Rerun the totalnum script
