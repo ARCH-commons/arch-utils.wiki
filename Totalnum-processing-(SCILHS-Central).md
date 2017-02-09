@@ -9,6 +9,10 @@
     pip install --user setuptools --upgrade
     pip install --user csvkit --upgrade
 
+4. Other packages you'll need:
+
+    conda install --channel https://conda.anaconda.org/etetoolkit ete3
+
 # Go!
  
 	# Totalnum joiner by Jeff Klann, PhD
